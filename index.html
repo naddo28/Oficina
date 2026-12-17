@@ -1,0 +1,2049 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Oficina Mecânica Pro — Versão de Teste Local</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    :root {
+      --primary: #0f3460;
+      --primary-dark: #0a2647;
+      --secondary: #16213e;
+      --accent: #e94560;
+      --orange: #ff6b35;
+      --success: #28a745;
+      --warning: #ffc107;
+      --danger: #dc3545;
+      --info: #17a2b8;
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #2d3436;
+      --text-muted: #636e72;
+      --border: #dfe6e9;
+      --sidebar-width: 260px;
+      --header-height: 62px;
+      --shadow: 0 2px 12px rgba(0,0,0,0.08);
+      --radius: 12px;
+      --transition: all 0.22s ease;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    /* LOGIN LIMPO CENTRALIZADO */
+    .login-page {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 55%, var(--secondary) 100%);
+      padding: 24px;
+    }
+
+    .login-card {
+      background: var(--card);
+      border-radius: 18px;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.35);
+      width: 100%;
+      max-width: 440px;
+      padding: 36px 32px;
+      animation: fadeInUp 0.35s ease;
+    }
+
+    .login-logo {
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .login-logo i {
+      font-size: 44px;
+      background: linear-gradient(135deg, var(--orange), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .login-card h1 {
+      font-size: 1.55rem;
+      color: var(--primary);
+      text-align: center;
+      margin-bottom: 4px;
+    }
+
+    .login-subtitle {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 22px;
+    }
+
+    .login-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .login-tabs button {
+      flex: 1;
+      padding: 10px;
+      border: 1.5px solid var(--border);
+      background: #f8f9fa;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--text);
+      transition: var(--transition);
+    }
+
+    .login-tabs button.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .form-group { margin-bottom: 15px; }
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.94rem;
+      background: #fff;
+      color: var(--text);
+      transition: var(--transition);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--orange);
+      box-shadow: 0 0 0 3px rgba(255,107,53,0.15);
+    }
+
+    .password-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .password-wrap .form-control { padding-right: 42px; }
+
+    .password-toggle {
+      position: absolute;
+      right: 10px;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .strength-bar {
+      height: 5px;
+      border-radius: 99px;
+      background: #e9ecef;
+      margin-top: 6px;
+      overflow: hidden;
+    }
+
+    .strength-fill {
+      height: 100%;
+      width: 0;
+      transition: width 0.25s ease, background 0.25s ease;
+    }
+
+    .local-test-box {
+      margin-top: 18px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: #f8f9fa;
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .local-test-box strong { color: var(--primary); }
+
+    .quick-fill-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    /* APP LAYOUT */
+    .app { display: flex; min-height: 100vh; }
+
+    .sidebar {
+      width: var(--sidebar-width);
+      background: linear-gradient(180deg, var(--primary-dark), var(--secondary));
+      color: #fff;
+      position: fixed;
+      inset: 0 auto 0 0;
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition);
+    }
+
+    .sidebar-header {
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .logo-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--orange), var(--accent));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+
+    .sidebar-header h2 { font-size: 1.02rem; font-weight: 700; line-height: 1.2; }
+    .sidebar-header span { font-size: 0.72rem; opacity: 0.75; }
+
+    .sidebar-nav { flex: 1; padding: 14px 12px; overflow-y: auto; }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 10px 13px;
+      border-radius: 8px;
+      color: rgba(255,255,255,0.8);
+      cursor: pointer;
+      transition: var(--transition);
+      margin-bottom: 3px;
+      font-size: 0.89rem;
+      font-weight: 500;
+      border: none;
+      background: none;
+      width: 100%;
+      text-align: left;
+    }
+
+    .nav-item:hover, .nav-item.active {
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+    }
+
+    .nav-item.active {
+      background: linear-gradient(90deg, rgba(255,107,53,0.32), transparent);
+      border-left: 3px solid var(--orange);
+    }
+
+    .nav-item i { width: 20px; text-align: center; }
+
+    .sidebar-footer {
+      padding: 14px 16px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .user-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--orange);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+    }
+
+    .main-content {
+      margin-left: var(--sidebar-width);
+      flex: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      height: var(--header-height);
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: var(--shadow);
+    }
+
+    .topbar h1 { font-size: 1.2rem; color: var(--primary); }
+
+    .topbar-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    .mode-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: #e3f2fd;
+      color: #0d47a1;
+    }
+
+    .content-area { padding: 24px; flex: 1; }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .stat-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      border-left: 4px solid var(--primary);
+    }
+
+    .stat-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 1.2rem;
+      background: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .stat-info h3 { font-size: 1.45rem; line-height: 1.15; }
+    .stat-info p { font-size: 0.8rem; color: var(--text-muted); }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+      overflow: hidden;
+    }
+
+    .card-header {
+      padding: 15px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .card-header h2 { font-size: 1.05rem; color: var(--primary); display: flex; align-items: center; gap: 8px; }
+    .card-body { padding: 20px; }
+
+    .table-responsive { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.89rem; }
+    th, td { padding: 11px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { background: #f8f9fa; color: var(--text-muted); font-size: 0.78rem; text-transform: uppercase; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 16px;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .btn-primary { background: linear-gradient(135deg, var(--orange), var(--accent)); color: #fff; }
+    .btn-secondary { background: var(--secondary); color: #fff; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-warning { background: var(--warning); color: #212529; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-info { background: var(--info); color: #fff; }
+    .btn-outline { background: transparent; border: 1.5px solid var(--border); color: var(--text); }
+    .btn-sm { padding: 5px 10px; font-size: 0.78rem; }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 20px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .badge-pending { background: #fff3cd; color: #856404; }
+    .badge-confirmed { background: #cce5ff; color: #004085; }
+    .badge-progress, .badge-attending { background: #d4edda; color: #155724; }
+    .badge-completed, .badge-approved { background: #d1e7dd; color: #0f5132; }
+    .badge-cancelled, .badge-hidden { background: #f8d7da; color: #721c24; }
+    .badge-waiting { background: #fff3cd; color: #856404; }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+    }
+
+    .form-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 16px; flex-wrap: wrap; }
+
+    .checkbox-group { display: flex; flex-wrap: wrap; gap: 8px; }
+    .checkbox-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 11px;
+      background: #f8f9fa;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.86rem;
+    }
+
+    .filters { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 14px; align-items: flex-end; }
+    .filters .form-group { margin-bottom: 0; min-width: 150px; }
+
+    .slots-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(105px, 1fr));
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .slot {
+      padding: 9px 6px;
+      border-radius: 8px;
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 2px solid transparent;
+    }
+
+    .slot.available { background: #d4edda; color: #155724; }
+    .slot.available.selected { border-color: var(--success); box-shadow: 0 0 0 2px rgba(40,167,69,0.25); }
+    .slot.full, .slot.blocked { background: #f8d7da; color: #721c24; cursor: not-allowed; }
+
+    /* AVALIAÇÕES */
+    .review-summary-grid {
+      display: grid;
+      grid-template-columns: minmax(190px, 240px) 1fr;
+      gap: 20px;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .review-avg-box {
+      text-align: center;
+      padding: 18px;
+      border-radius: 12px;
+      background: #f8f9fa;
+      border: 1px solid var(--border);
+    }
+
+    .review-avg-box .avg-num { font-size: 2.4rem; font-weight: 800; color: var(--primary); }
+
+    .rating-row { display: flex; align-items: center; gap: 10px; margin-bottom: 7px; font-size: 0.85rem; }
+    .rating-track { flex: 1; height: 9px; background: #e9ecef; border-radius: 99px; overflow: hidden; }
+    .rating-fill { height: 100%; background: linear-gradient(90deg, var(--orange), #f59e0b); }
+
+    .star-picker { display: inline-flex; gap: 6px; font-size: 1.65rem; cursor: pointer; }
+    .star-picker i { color: #dfe6e9; transition: transform 0.15s ease; }
+    .star-picker i.active, .star-picker i:hover { color: #f59e0b; transform: scale(1.08); }
+
+    .review-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
+      background: #fff;
+    }
+
+    .review-reply {
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-left: 3px solid var(--primary);
+      background: #f8f9fa;
+      border-radius: 6px;
+      font-size: 0.88rem;
+    }
+
+    /* MODAL */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.52);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      padding: 18px;
+    }
+
+    .modal-overlay.show { display: flex; }
+
+    .modal {
+      background: var(--card);
+      border-radius: 14px;
+      width: 100%;
+      max-width: 640px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    }
+
+    .modal-header, .modal-footer {
+      padding: 16px 22px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-footer { border-bottom: none; border-top: 1px solid var(--border); justify-content: flex-end; gap: 10px; }
+    .modal-body { padding: 22px; }
+    .modal-close { background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--text-muted); }
+
+    /* TOAST */
+    .toast-container {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      z-index: 3000;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .toast {
+      background: var(--card);
+      padding: 12px 18px;
+      border-radius: 10px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.16);
+      border-left: 4px solid var(--success);
+      font-size: 0.9rem;
+    }
+
+    .toast.error { border-left-color: var(--danger); }
+    .toast.warning { border-left-color: var(--warning); }
+    .toast.info { border-left-color: var(--info); }
+
+    .page { display: none; }
+    .page.active { display: block; }
+
+    .menu-toggle { display: none; background: none; border: none; font-size: 1.4rem; cursor: pointer; color: var(--primary); }
+
+    @media (max-width: 992px) {
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); }
+      .main-content { margin-left: 0; }
+      .menu-toggle { display: inline-flex; }
+      .review-summary-grid { grid-template-columns: 1fr; }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media print {
+      .sidebar, .topbar, .btn, .no-print { display: none !important; }
+      .main-content { margin-left: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LOGIN LIMPO -->
+  <div id="login-page" class="login-page">
+    <div class="login-card">
+      <div class="login-logo"><i class="fas fa-car-side"></i></div>
+      <h1 id="login-company-name">Oficina Mecânica Pro</h1>
+      <p class="login-subtitle" id="login-company-slogan">Versão de Teste Local • Acesso Seguro</p>
+
+      <div class="login-tabs">
+        <button id="tab-login" class="active" type="button">Entrar</button>
+        <button id="tab-register" type="button">Criar Conta (Cliente)</button>
+      </div>
+
+      <form id="form-login" onsubmit="event.preventDefault(); App.handleLogin();">
+        <div class="form-group">
+          <label for="login-email">E-mail</label>
+          <input type="email" id="login-email" class="form-control" required placeholder="seu@email.com" autocomplete="username">
+        </div>
+        <div class="form-group">
+          <label for="login-password">Senha</label>
+          <div class="password-wrap">
+            <input type="password" id="login-password" class="form-control" required placeholder="Digite sua senha" autocomplete="current-password">
+            <button type="button" class="password-toggle" onclick="App.togglePassword('login-password', this)" aria-label="Mostrar senha">
+              <i class="fas fa-eye"></i>
+            </button>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;padding:12px;">
+          <i class="fas fa-sign-in-alt"></i> Entrar
+        </button>
+      </form>
+
+      <form id="form-register" style="display:none" onsubmit="event.preventDefault(); App.handleRegister();">
+        <div class="form-group">
+          <label for="reg-name">Nome completo *</label>
+          <input type="text" id="reg-name" class="form-control" required placeholder="Seu nome completo">
+        </div>
+        <div class="form-group">
+          <label for="reg-email">E-mail *</label>
+          <input type="email" id="reg-email" class="form-control" required placeholder="seu@email.com">
+        </div>
+        <div class="form-group">
+          <label for="reg-phone">Telefone / WhatsApp</label>
+          <input type="tel" id="reg-phone" class="form-control" placeholder="(71) 99999-9999">
+        </div>
+        <div class="form-group">
+          <label for="reg-password">Senha (mín. 6 caracteres) *</label>
+          <div class="password-wrap">
+            <input type="password" id="reg-password" class="form-control" minlength="6" required oninput="App.updateStrength(this.value)">
+            <button type="button" class="password-toggle" onclick="App.togglePassword('reg-password', this)" aria-label="Mostrar senha">
+              <i class="fas fa-eye"></i>
+            </button>
+          </div>
+          <div class="strength-bar"><div id="reg-strength-fill" class="strength-fill"></div></div>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;padding:12px;">
+          <i class="fas fa-user-plus"></i> Cadastrar como Cliente
+        </button>
+      </form>
+
+      <div class="local-test-box">
+        <strong>Teste Local Ativo:</strong> sem bloqueio de 60s em localhost/arquivo. Preenchimento rápido apenas para teste:
+        <div class="quick-fill-row">
+          <button type="button" class="btn btn-outline btn-sm" onclick="App.quickFill('admin@oficina.local','Admin@123')">Admin</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="App.quickFill('mecanico@oficina.local','Mecanico@123')">Mecânico</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="App.quickFill('cliente@oficina.local','Cliente@123')">Cliente</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- APP -->
+  <div id="app" class="app" style="display:none">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="logo-icon"><i class="fas fa-wrench"></i></div>
+        <div>
+          <h2 id="sidebar-company-name">Oficina Pro</h2>
+          <span id="sidebar-company-sub">Teste Local</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-page="dashboard" data-roles="admin,mechanic"><i class="fas fa-tachometer-alt"></i> Dashboard</button>
+        <button class="nav-item" data-page="appointments" data-roles="admin,mechanic"><i class="fas fa-calendar-check"></i> Agendamentos</button>
+        <button class="nav-item" data-page="quick" data-roles="admin,mechanic"><i class="fas fa-bolt"></i> Atend. Rápidos</button>
+        <button class="nav-item" data-page="services" data-roles="admin"><i class="fas fa-cogs"></i> Serviços</button>
+        <button class="nav-item" data-page="clients" data-roles="admin"><i class="fas fa-users"></i> Clientes</button>
+        <button class="nav-item" data-page="vehicles" data-roles="admin,mechanic"><i class="fas fa-car"></i> Veículos</button>
+        <button class="nav-item" data-page="users" data-roles="admin"><i class="fas fa-user-shield"></i> Usuários</button>
+        <button class="nav-item" data-page="financial" data-roles="admin"><i class="fas fa-dollar-sign"></i> Financeiro</button>
+        <button class="nav-item" data-page="reports" data-roles="admin"><i class="fas fa-chart-bar"></i> Relatórios</button>
+        <button class="nav-item" data-page="reviews" data-roles="admin,mechanic,client"><i class="fas fa-star"></i> Avaliações</button>
+        <button class="nav-item" data-page="settings" data-roles="admin"><i class="fas fa-cog"></i> Configurações</button>
+
+        <button class="nav-item" data-page="myAppointments" data-roles="client"><i class="fas fa-calendar-alt"></i> Meus Agendamentos</button>
+        <button class="nav-item" data-page="newAppointment" data-roles="client"><i class="fas fa-plus-circle"></i> Novo Agendamento</button>
+        <button class="nav-item" data-page="myVehicles" data-roles="client"><i class="fas fa-car"></i> Meus Veículos</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-info">
+          <div class="user-avatar" id="user-avatar">A</div>
+          <div style="overflow:hidden">
+            <div id="user-name" style="font-size:0.86rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Usuário</div>
+            <div id="user-role" style="font-size:0.74rem;opacity:0.75;">Perfil</div>
+          </div>
+        </div>
+        <button class="btn btn-outline" id="btn-logout" style="width:100%;color:#fff;border-color:rgba(255,255,255,0.3)">
+          <i class="fas fa-sign-out-alt"></i> Sair
+        </button>
+      </div>
+    </aside>
+
+    <div class="main-content">
+      <header class="topbar">
+        <div style="display:flex;align-items:center;gap:12px">
+          <button class="menu-toggle" id="menu-toggle" type="button"><i class="fas fa-bars"></i></button>
+          <h1 id="page-title">Dashboard</h1>
+        </div>
+        <div class="topbar-actions">
+          <span class="mode-pill" id="mode-indicator">LocalStorage • Modo Teste</span>
+          <span id="current-date" style="font-size:0.84rem;color:var(--text-muted)"></span>
+        </div>
+      </header>
+
+      <main class="content-area">
+        <!-- DASHBOARD -->
+        <section id="page-dashboard" class="page active">
+          <div class="stats-grid">
+            <div class="stat-card"><div class="stat-icon"><i class="fas fa-calendar-day"></i></div><div class="stat-info"><h3 id="stat-appts-today">0</h3><p>Agendamentos hoje</p></div></div>
+            <div class="stat-card"><div class="stat-icon" style="background:var(--orange)"><i class="fas fa-clock"></i></div><div class="stat-info"><h3 id="stat-waiting">0</h3><p>Aguardando</p></div></div>
+            <div class="stat-card"><div class="stat-icon" style="background:#6f42c1"><i class="fas fa-tools"></i></div><div class="stat-info"><h3 id="stat-progress">0</h3><p>Em andamento</p></div></div>
+            <div class="stat-card"><div class="stat-icon" style="background:var(--success)"><i class="fas fa-check-circle"></i></div><div class="stat-info"><h3 id="stat-completed">0</h3><p>Concluídos hoje</p></div></div>
+            <div class="stat-card"><div class="stat-icon" style="background:var(--info)"><i class="fas fa-bolt"></i></div><div class="stat-info"><h3 id="stat-quick">0</h3><p>Atend. rápidos</p></div></div>
+            <div class="stat-card"><div class="stat-icon" style="background:#198754"><i class="fas fa-money-bill-wave"></i></div><div class="stat-info"><h3 id="stat-revenue-day">R$ 0</h3><p>Faturamento dia</p></div></div>
+            <div class="stat-card"><div class="stat-icon" style="background:#0d6efd"><i class="fas fa-chart-line"></i></div><div class="stat-info"><h3 id="stat-revenue-month">R$ 0</h3><p>Faturamento mês</p></div></div>
+            <div class="stat-card"><div class="stat-icon" style="background:#f59e0b"><i class="fas fa-star"></i></div><div class="stat-info"><h3 id="stat-rating">0.0</h3><p>Média avaliações</p></div></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header"><h2><i class="fas fa-list"></i> Próximos Agendamentos</h2></div>
+            <div class="card-body">
+              <div class="table-responsive">
+                <table>
+                  <thead><tr><th>Data/Hora</th><th>Cliente</th><th>Veículo</th><th>Serviços</th><th>Status</th><th>Valor</th></tr></thead>
+                  <tbody id="upcoming-list"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- AGENDAMENTOS -->
+        <section id="page-appointments" class="page">
+          <div class="card">
+            <div class="card-header">
+              <h2><i class="fas fa-calendar-check"></i> Agendamentos</h2>
+              <button class="btn btn-primary btn-sm" onclick="App.openAppointmentModal()"><i class="fas fa-plus"></i> Novo Agendamento</button>
+            </div>
+            <div class="card-body">
+              <div class="filters">
+                <div class="form-group"><label>Data</label><input type="date" id="filter-appt-date" class="form-control" onchange="App.renderAppointments()"></div>
+                <div class="form-group">
+                  <label>Status</label>
+                  <select id="filter-appt-status" class="form-control" onchange="App.renderAppointments()">
+                    <option value="">Todos</option>
+                    <option value="pending">Pendente</option>
+                    <option value="confirmed">Confirmado</option>
+                    <option value="in_progress">Em andamento</option>
+                    <option value="completed">Concluído</option>
+                    <option value="cancelled">Cancelado</option>
+                  </select>
+                </div>
+              </div>
+              <div class="table-responsive">
+                <table>
+                  <thead><tr><th>Data/Hora</th><th>Cliente</th><th>Veículo</th><th>Serviços</th><th>Valor</th><th>Status</th><th>Ações</th></tr></thead>
+                  <tbody id="appointments-list"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ATENDIMENTOS RÁPIDOS -->
+        <section id="page-quick" class="page">
+          <div class="card">
+            <div class="card-header">
+              <h2><i class="fas fa-bolt"></i> Atendimentos Rápidos</h2>
+              <button class="btn btn-primary btn-sm" onclick="App.openQuickModal()"><i class="fas fa-plus"></i> Novo Atendimento</button>
+            </div>
+            <div class="card-body">
+              <div class="table-responsive">
+                <table>
+                  <thead><tr><th>Entrada</th><th>Cliente / Placa</th><th>Veículo</th><th>Serviços</th><th>Total</th><th>Status</th><th>Ações</th></tr></thead>
+                  <tbody id="quick-list"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SERVIÇOS -->
+        <section id="page-services" class="page">
+          <div class="card">
+            <div class="card-header">
+              <h2><i class="fas fa-cogs"></i> Catálogo de Serviços</h2>
+              <button class="btn btn-primary btn-sm" onclick="App.openServiceModal()"><i class="fas fa-plus"></i> Novo Serviço</button>
+            </div>
+            <div class="card-body">
+              <div class="table-responsive">
+                <table>
+                  <thead><tr><th>Nome</th><th>Valor</th><th>Duração</th><th>Rápido</th><th>Ações</th></tr></thead>
+                  <tbody id="services-list"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- CLIENTES -->
+        <section id="page-clients" class="page">
+          <div class="card">
+            <div class="card-header">
+              <h2><i class="fas fa-users"></i> Clientes (inclui autocadastros)</h2>
+              <button class="btn btn-primary btn-sm" onclick="App.openClientModal()"><i class="fas fa-plus"></i> Novo Cliente</button>
+            </div>
+            <div class="card-body">
+              <div class="table-responsive">
+                <table>
+                  <thead><tr><th>Nome</th><th>Telefone</th><th>E-mail</th><th>Origem</th><th>Veículos</th><th>Ações</th></tr></thead>
+                  <tbody id="clients-list"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VEÍCULOS -->
+        <section id="page-vehicles" class="page">
+          <div class="card">
+            <div class="card-header">
+              <h2><i class="fas fa-car"></i> Veículos</h2>
+              <button class="btn btn-primary btn-sm" data-roles="admin" onclick="App.openVehicleModal()"><i class="fas fa-plus"></i> Novo Veículo</button>
+            </div>
+            <div class="card-body">
+              <div class="table-responsive">
+                <table>
+                  <thead><tr><th>Placa</th><th>Marca/Modelo</th><th>Ano</th><th>Cor</th><th>Km</th><th>Cliente</th><th>Ações</th></tr></thead>
+                  <tbody id="vehicles-list"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- USUÁRIOS (ADMIN) -->
+        <section id="page-users" class="page">
+          <div class="card">
+            <div class="card-header">
+              <h2><i class="fas fa-user-shield"></i> Gestão de Usuários e Privilégios</h2>
+              <button class="btn btn-primary btn-sm" onclick="App.openUserModal()"><i class="fas fa-user-plus"></i> Novo Usuário</button>
+            </div>
+            <div class="card-body">
+              <div class="filters">
+                <div class="form-group"><label>Buscar</label><input type="text" id="filter-user-search" class="form-control" placeholder="Nome ou e-mail" oninput="App.renderUsers()"></div>
+                <div class="form-group">
+                  <label>Perfil</label>
+                  <select id="filter-user-role" class="form-control" onchange="App.renderUsers()">
+                    <option value="">Todos</option>
+                    <option value="admin">Administrador</option>
+                    <option value="mechanic">Mecânico</option>
+                    <option value="client">Cliente</option>
+                  </select>
+                </div>
+              </div>
+              <div class="table-responsive">
+                <table>
+                  <thead><tr><th>Nome</th><th>E-mail</th><th>Telefone</th><th>Perfil</th><th>Status</th><th>Ações</th></tr></thead>
+                  <tbody id="users-list"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- FINANCEIRO -->
+        <section id="page-financial" class="page">
+          <div class="stats-grid">
+            <div class="stat-card"><div class="stat-icon" style="background:var(--orange)"><i class="fas fa-hourglass-half"></i></div><div class="stat-info"><h3 id="fin-pending">R$ 0</h3><p>Pendentes</p></div></div>
+            <div class="stat-card"><div class="stat-icon" style="background:var(--success)"><i class="fas fa-check-double"></i></div><div class="stat-info"><h3 id="fin-paid">R$ 0</h3><p>Recebidos</p></div></div>
+          </div>
+          <div class="card">
+            <div class="card-header"><h2><i class="fas fa-dollar-sign"></i> Pagamentos</h2></div>
+            <div class="card-body">
+              <div class="table-responsive">
+                <table>
+                  <thead><tr><th>Data</th><th>Cliente</th><th>Tipo</th><th>Valor</th><th>Forma</th><th>Ações</th></tr></thead>
+                  <tbody id="payments-list"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- RELATÓRIOS -->
+        <section id="page-reports" class="page">
+          <div class="card">
+            <div class="card-header">
+              <h2><i class="fas fa-chart-bar"></i> Relatórios</h2>
+              <button class="btn btn-secondary btn-sm no-print" onclick="window.print()"><i class="fas fa-print"></i> Imprimir</button>
+            </div>
+            <div class="card-body">
+              <div class="filters no-print">
+                <div class="form-group"><label>Início</label><input type="date" id="report-start" class="form-control"></div>
+                <div class="form-group"><label>Fim</label><input type="date" id="report-end" class="form-control"></div>
+                <button class="btn btn-primary" onclick="App.generateReport()"><i class="fas fa-search"></i> Gerar</button>
+              </div>
+              <p style="margin-bottom:12px"><strong>Total:</strong> <span id="report-total">R$ 0,00</span></p>
+              <div class="table-responsive">
+                <table>
+                  <thead><tr><th>Data</th><th>Tipo</th><th>Cliente</th><th>Veículo</th><th>Serviços</th><th>Valor</th><th>Status</th></tr></thead>
+                  <tbody id="report-result"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- AVALIAÇÕES -->
+        <section id="page-reviews" class="page">
+          <div class="card">
+            <div class="card-header"><h2><i class="fas fa-star"></i> Avaliações dos Clientes</h2></div>
+            <div class="card-body">
+              <div class="review-summary-grid">
+                <div class="review-avg-box">
+                  <div class="avg-num" id="review-avg">0.0</div>
+                  <div id="review-avg-stars" style="color:#f59e0b;margin:4px 0;"></div>
+                  <div id="review-total-count" style="font-size:0.84rem;color:var(--text-muted)">0 avaliações</div>
+                </div>
+                <div id="review-breakdown"></div>
+              </div>
+
+              <form id="review-form" data-roles="client" style="margin-bottom:22px;padding:16px;border:1px solid var(--border);border-radius:12px;background:#f8f9fa;" onsubmit="event.preventDefault(); App.submitReview();">
+                <h3 style="font-size:1rem;color:var(--primary);margin-bottom:10px;">Enviar minha avaliação</h3>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label>Nota (1 a 5 estrelas)</label>
+                    <div class="star-picker" id="review-star-picker">
+                      <i class="fas fa-star active" data-val="1"></i>
+                      <i class="fas fa-star active" data-val="2"></i>
+                      <i class="fas fa-star active" data-val="3"></i>
+                      <i class="fas fa-star active" data-val="4"></i>
+                      <i class="fas fa-star active" data-val="5"></i>
+                    </div>
+                    <input type="hidden" id="review-rating" value="5">
+                  </div>
+                  <div class="form-group">
+                    <label>Serviço realizado</label>
+                    <input type="text" id="review-service" class="form-control" placeholder="Ex.: Revisão preventiva">
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label>Comentário *</label>
+                  <textarea id="review-comment" class="form-control" required placeholder="Conte como foi o atendimento..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary"><i class="fas fa-paper-plane"></i> Publicar Avaliação</button>
+              </form>
+
+              <div id="reviews-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- CONFIGURAÇÕES (EMPRESA, HORÁRIOS, BACKUP, SUPABASE) -->
+        <section id="page-settings" class="page">
+          <div class="card">
+            <div class="card-header"><h2><i class="fas fa-building"></i> Dados da Empresa e Oficina</h2></div>
+            <div class="card-body">
+              <div class="form-row">
+                <div class="form-group"><label>Nome Fantasia *</label><input type="text" id="cfg-name" class="form-control"></div>
+                <div class="form-group"><label>Razão Social</label><input type="text" id="cfg-legal-name" class="form-control"></div>
+                <div class="form-group"><label>CNPJ</label><input type="text" id="cfg-cnpj" class="form-control" placeholder="00.000.000/0001-00"></div>
+              </div>
+              <div class="form-row">
+                <div class="form-group"><label>Telefone / WhatsApp</label><input type="text" id="cfg-phone" class="form-control"></div>
+                <div class="form-group"><label>E-mail comercial</label><input type="email" id="cfg-email" class="form-control"></div>
+                <div class="form-group"><label>Slogan</label><input type="text" id="cfg-slogan" class="form-control"></div>
+              </div>
+              <div class="form-group"><label>Endereço completo</label><input type="text" id="cfg-address" class="form-control"></div>
+              <hr style="margin:18px 0;border:none;border-top:1px solid var(--border)">
+              <div class="form-row">
+                <div class="form-group"><label>Capacidade diária</label><input type="number" id="cfg-capacity" class="form-control" min="1"></div>
+                <div class="form-group"><label>Veículos por slot</label><input type="number" id="cfg-per-slot" class="form-control" min="1"></div>
+                <div class="form-group"><label>Abertura</label><input type="time" id="cfg-open" class="form-control"></div>
+                <div class="form-group"><label>Fechamento</label><input type="time" id="cfg-close" class="form-control"></div>
+              </div>
+              <div class="form-actions">
+                <button class="btn btn-primary" onclick="App.saveSettings()"><i class="fas fa-save"></i> Salvar Empresa e Horários</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header"><h2><i class="fas fa-database"></i> Backup e Reset Local</h2></div>
+            <div class="card-body" style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button class="btn btn-success" onclick="App.exportBackup()"><i class="fas fa-download"></i> Exportar JSON</button>
+              <label class="btn btn-warning" style="cursor:pointer"><i class="fas fa-upload"></i> Importar JSON <input type="file" accept=".json" style="display:none" onchange="App.importBackup(this)"></label>
+              <button class="btn btn-danger" onclick="App.resetLocalDemo()"><i class="fas fa-rotate-left"></i> Restaurar Dados de Teste</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ÁREA CLIENTE -->
+        <section id="page-myAppointments" class="page">
+          <div class="card">
+            <div class="card-header"><h2><i class="fas fa-calendar-alt"></i> Meus Agendamentos</h2></div>
+            <div class="card-body">
+              <div class="table-responsive">
+                <table><thead><tr><th>Data/Hora</th><th>Veículo</th><th>Serviços</th><th>Valor</th><th>Status</th><th>Ações</th></tr></thead><tbody id="my-appts-list"></tbody></table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="page-newAppointment" class="page">
+          <div class="card">
+            <div class="card-header"><h2><i class="fas fa-plus-circle"></i> Solicitar Agendamento</h2></div>
+            <div class="card-body">
+              <form onsubmit="event.preventDefault(); App.submitClientAppointment();">
+                <div class="form-row">
+                  <div class="form-group"><label>Data *</label><input type="date" id="client-appt-date" class="form-control" required></div>
+                  <div class="form-group"><label>Horário *</label><input type="time" id="client-appt-time" class="form-control" required></div>
+                  <div class="form-group"><label>Placa *</label><input type="text" id="client-appt-plate" class="form-control" required></div>
+                </div>
+                <div class="form-row">
+                  <div class="form-group"><label>Marca</label><input type="text" id="client-appt-brand" class="form-control"></div>
+                  <div class="form-group"><label>Modelo</label><input type="text" id="client-appt-model" class="form-control"></div>
+                </div>
+                <div class="form-group"><label>Serviços *</label><div id="client-appt-services" class="checkbox-group"></div></div>
+                <div class="form-group"><label>Observações</label><textarea id="client-appt-notes" class="form-control"></textarea></div>
+                <div class="form-actions"><button type="submit" class="btn btn-primary"><i class="fas fa-paper-plane"></i> Enviar Solicitação</button></div>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <section id="page-myVehicles" class="page">
+          <div class="card">
+            <div class="card-header"><h2><i class="fas fa-car"></i> Meus Veículos</h2></div>
+            <div class="card-body">
+              <div class="table-responsive">
+                <table><thead><tr><th>Placa</th><th>Marca/Modelo</th><th>Ano</th><th>Cor</th><th>Km</th></tr></thead><tbody id="my-vehicles-list"></tbody></table>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- MODAIS -->
+  <div class="modal-overlay" id="modal-appointment">
+    <div class="modal">
+      <div class="modal-header"><h3>Agendamento</h3><button class="modal-close" onclick="Modal.closeAll()">&times;</button></div>
+      <div class="modal-body">
+        <form onsubmit="event.preventDefault(); App.saveAppointment();">
+          <input type="hidden" id="appt-id"><input type="hidden" id="appt-time">
+          <div class="form-row">
+            <div class="form-group"><label>Cliente *</label><input type="text" id="appt-client-name" class="form-control" required></div>
+            <div class="form-group"><label>Telefone</label><input type="tel" id="appt-client-phone" class="form-control"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Data *</label><input type="date" id="appt-date" class="form-control" required onchange="App.loadSlots()"></div>
+            <div class="form-group"><label>Placa *</label><input type="text" id="appt-plate" class="form-control" required></div>
+          </div>
+          <div class="form-group"><label>Horários</label><div id="appt-slots" class="slots-grid"></div></div>
+          <div class="form-row">
+            <div class="form-group"><label>Marca</label><input type="text" id="appt-brand" class="form-control"></div>
+            <div class="form-group"><label>Modelo</label><input type="text" id="appt-model" class="form-control"></div>
+          </div>
+          <div class="form-group"><label>Serviços</label><div id="appt-services" class="checkbox-group"></div></div>
+          <div class="form-group"><label>Valor previsto (R$)</label><input type="number" id="appt-total" class="form-control" step="0.01" readonly></div>
+          <div class="form-actions">
+            <button type="button" class="btn btn-outline" onclick="Modal.closeAll()">Cancelar</button>
+            <button type="submit" class="btn btn-primary">Salvar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modal-quick">
+    <div class="modal">
+      <div class="modal-header"><h3>Atendimento Rápido</h3><button class="modal-close" onclick="Modal.closeAll()">&times;</button></div>
+      <div class="modal-body">
+        <form onsubmit="event.preventDefault(); App.saveQuick();">
+          <div class="form-row">
+            <div class="form-group"><label>Cliente *</label><input type="text" id="quick-client-name" class="form-control" required></div>
+            <div class="form-group"><label>Placa *</label><input type="text" id="quick-plate" class="form-control" required></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Marca</label><input type="text" id="quick-brand" class="form-control"></div>
+            <div class="form-group"><label>Modelo</label><input type="text" id="quick-model" class="form-control"></div>
+          </div>
+          <div class="form-group"><label>Serviços rápidos</label><div id="quick-services" class="checkbox-group"></div></div>
+          <div class="form-group"><label>Total (R$)</label><input type="number" id="quick-total" class="form-control" step="0.01" readonly></div>
+          <div class="form-actions">
+            <button type="button" class="btn btn-outline" onclick="Modal.closeAll()">Cancelar</button>
+            <button type="submit" class="btn btn-primary">Registrar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modal-service">
+    <div class="modal">
+      <div class="modal-header"><h3>Serviço</h3><button class="modal-close" onclick="Modal.closeAll()">&times;</button></div>
+      <div class="modal-body">
+        <form onsubmit="event.preventDefault(); App.saveService();">
+          <input type="hidden" id="service-id">
+          <div class="form-group"><label>Nome *</label><input type="text" id="service-name" class="form-control" required></div>
+          <div class="form-row">
+            <div class="form-group"><label>Valor (R$) *</label><input type="number" id="service-price" class="form-control" step="0.01" required></div>
+            <div class="form-group"><label>Duração (min)</label><input type="number" id="service-duration" class="form-control" value="30"></div>
+          </div>
+          <label class="checkbox-item"><input type="checkbox" id="service-quick"> Atendimento rápido</label>
+          <div class="form-actions">
+            <button type="button" class="btn btn-outline" onclick="Modal.closeAll()">Cancelar</button>
+            <button type="submit" class="btn btn-primary">Salvar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modal-client">
+    <div class="modal">
+      <div class="modal-header"><h3>Cliente</h3><button class="modal-close" onclick="Modal.closeAll()">&times;</button></div>
+      <div class="modal-body">
+        <form onsubmit="event.preventDefault(); App.saveClient();">
+          <input type="hidden" id="client-id">
+          <div class="form-group"><label>Nome *</label><input type="text" id="client-name" class="form-control" required></div>
+          <div class="form-row">
+            <div class="form-group"><label>Telefone</label><input type="tel" id="client-phone" class="form-control"></div>
+            <div class="form-group"><label>E-mail</label><input type="email" id="client-email" class="form-control"></div>
+          </div>
+          <div class="form-actions">
+            <button type="button" class="btn btn-outline" onclick="Modal.closeAll()">Cancelar</button>
+            <button type="submit" class="btn btn-primary">Salvar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modal-vehicle">
+    <div class="modal">
+      <div class="modal-header"><h3>Veículo</h3><button class="modal-close" onclick="Modal.closeAll()">&times;</button></div>
+      <div class="modal-body">
+        <form onsubmit="event.preventDefault(); App.saveVehicle();">
+          <input type="hidden" id="vehicle-id">
+          <div class="form-group"><label>Cliente *</label><select id="vehicle-client" class="form-control" required></select></div>
+          <div class="form-row">
+            <div class="form-group"><label>Placa *</label><input type="text" id="vehicle-plate" class="form-control" required></div>
+            <div class="form-group"><label>Marca *</label><input type="text" id="vehicle-brand" class="form-control" required></div>
+            <div class="form-group"><label>Modelo *</label><input type="text" id="vehicle-model" class="form-control" required></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Ano</label><input type="number" id="vehicle-year" class="form-control"></div>
+            <div class="form-group"><label>Cor</label><input type="text" id="vehicle-color" class="form-control"></div>
+            <div class="form-group"><label>Km</label><input type="number" id="vehicle-km" class="form-control"></div>
+          </div>
+          <div class="form-actions">
+            <button type="button" class="btn btn-outline" onclick="Modal.closeAll()">Cancelar</button>
+            <button type="submit" class="btn btn-primary">Salvar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modal-user">
+    <div class="modal">
+      <div class="modal-header"><h3>Usuário e Privilégio</h3><button class="modal-close" onclick="Modal.closeAll()">&times;</button></div>
+      <div class="modal-body">
+        <form onsubmit="event.preventDefault(); App.saveUser();">
+          <input type="hidden" id="user-edit-id">
+          <div class="form-group"><label>Nome *</label><input type="text" id="user-edit-name" class="form-control" required></div>
+          <div class="form-row">
+            <div class="form-group"><label>E-mail *</label><input type="email" id="user-edit-email" class="form-control" required></div>
+            <div class="form-group"><label>Telefone</label><input type="tel" id="user-edit-phone" class="form-control"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Perfil *</label>
+              <select id="user-edit-role" class="form-control">
+                <option value="admin">Administrador</option>
+                <option value="mechanic">Mecânico</option>
+                <option value="client">Cliente</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Status</label>
+              <select id="user-edit-active" class="form-control">
+                <option value="true">Ativo</option>
+                <option value="false">Inativo</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group"><label>Senha (deixe em branco para manter ao editar)</label><input type="password" id="user-edit-password" class="form-control" minlength="6"></div>
+          <div class="form-actions">
+            <button type="button" class="btn btn-outline" onclick="Modal.closeAll()">Cancelar</button>
+            <button type="submit" class="btn btn-primary">Salvar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toast-container"></div>
+
+  <script>
+    const Security = (() => {
+      async function hashPassword(password, salt) {
+        const enc = new TextEncoder().encode(`${salt}:${password}`);
+        const buf = await crypto.subtle.digest('SHA-256', enc);
+        return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+      }
+      function randomSalt() {
+        const arr = new Uint8Array(16);
+        crypto.getRandomValues(arr);
+        return Array.from(arr).map(b => b.toString(16).padStart(2, '0')).join('');
+      }
+      function escapeHTML(str) {
+        return String(str ?? '').replace(/[&<>"']/g, m => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[m]));
+      }
+      return { hashPassword, randomSalt, escapeHTML };
+    })();
+
+    const Storage = (() => {
+      const PREFIX = 'oficina_local_v1_';
+      const cols = ['users', 'clients', 'vehicles', 'services', 'appointments', 'quickServices', 'payments', 'reviews'];
+
+      function getAll(c) {
+        try { return JSON.parse(localStorage.getItem(PREFIX + c) || '[]'); } catch { return []; }
+      }
+      function setAll(c, data) {
+        localStorage.setItem(PREFIX + c, JSON.stringify(data));
+      }
+      function insert(c, item) {
+        const record = { ...item, id: item.id || (Date.now().toString(36) + Math.random().toString(36).slice(2, 7)), createdAt: new Date().toISOString() };
+        const list = getAll(c);
+        list.push(record);
+        setAll(c, list);
+        return record;
+      }
+      function update(c, id, updates) {
+        const list = getAll(c);
+        const i = list.findIndex(x => x.id === id);
+        if (i === -1) throw new Error('Registro não encontrado');
+        list[i] = { ...list[i], ...updates };
+        setAll(c, list);
+        return list[i];
+      }
+      function remove(c, id) {
+        setAll(c, getAll(c).filter(x => x.id !== id));
+      }
+      function defaultSettings() {
+        return {
+          workshopName: 'Oficina Mecânica Pro',
+          legalName: 'Oficina Mecânica Pro LTDA',
+          cnpj: '00.000.000/0001-00',
+          phone: '(71) 99999-0000',
+          email: 'contato@oficina.local',
+          slogan: 'Versão de Teste Local • Acesso Seguro',
+          address: 'Av. Principal, 100 — Salvador/BA',
+          dailyCapacity: 20,
+          vehiclesPerSlot: 2,
+          openTime: '08:00',
+          closeTime: '18:00'
+        };
+      }
+      function getSettings() {
+        try { return { ...defaultSettings(), ...JSON.parse(localStorage.getItem(PREFIX + 'settings') || '{}') }; }
+        catch { return defaultSettings(); }
+      }
+      function saveSettings(s) {
+        localStorage.setItem(PREFIX + 'settings', JSON.stringify({ ...defaultSettings(), ...s }));
+      }
+      async function seedIfEmpty() {
+        if (getAll('users').length > 0) return;
+
+        const seedUsers = [
+          { name: 'Administrador Local', email: 'admin@oficina.local', phone: '(71) 99999-1111', role: 'admin', active: true, pass: 'Admin@123' },
+          { name: 'Carlos Mecânico', email: 'mecanico@oficina.local', phone: '(71) 99999-2222', role: 'mechanic', active: true, pass: 'Mecanico@123' },
+          { name: 'Maria Cliente', email: 'cliente@oficina.local', phone: '(71) 99999-3333', role: 'client', active: true, pass: 'Cliente@123' }
+        ];
+
+        for (const u of seedUsers) {
+          const salt = Security.randomSalt();
+          const passwordHash = await Security.hashPassword(u.pass, salt);
+          const created = insert('users', { name: u.name, email: u.email, phone: u.phone, role: u.role, active: u.active, salt, passwordHash });
+          if (u.role === 'client') {
+            const client = insert('clients', { userId: created.id, name: u.name, email: u.email, phone: u.phone, origin: 'seed' });
+            insert('vehicles', { clientId: client.id, plate: 'BRA2E19', brand: 'Toyota', model: 'Corolla', year: '2022', color: 'Prata', km: '42000' });
+          }
+        }
+
+        [
+          { name: 'Troca de Óleo', price: 140, duration: 30, isQuick: true },
+          { name: 'Revisão Preventiva', price: 380, duration: 120, isQuick: false },
+          { name: 'Alinhamento e Balanceamento', price: 180, duration: 60, isQuick: true },
+          { name: 'Diagnóstico Eletrônico', price: 200, duration: 60, isQuick: true }
+        ].forEach(s => insert('services', s));
+
+        insert('reviews', {
+          clientName: 'Maria Cliente',
+          rating: 5,
+          service: 'Revisão Preventiva',
+          comment: 'Atendimento rápido, diagnóstico claro e preço justo.',
+          status: 'approved',
+          reply: 'Obrigado pela confiança, Maria!'
+        });
+
+        saveSettings(defaultSettings());
+      }
+      function exportAll() {
+        const data = {};
+        cols.forEach(c => data[c] = getAll(c));
+        data.settings = getSettings();
+        return { version: 'local-test-1', exportedAt: new Date().toISOString(), data };
+      }
+      function importAll(payload) {
+        if (!payload?.data) throw new Error('Backup inválido');
+        cols.forEach(c => { if (Array.isArray(payload.data[c])) setAll(c, payload.data[c]); });
+        if (payload.data.settings) saveSettings(payload.data.settings);
+      }
+      function resetAll() {
+        Object.keys(localStorage).filter(k => k.startsWith(PREFIX)).forEach(k => localStorage.removeItem(k));
+        sessionStorage.removeItem('oficina_local_session');
+      }
+      return { getAll, insert, update, remove, getSettings, saveSettings, seedIfEmpty, exportAll, importAll, resetAll };
+    })();
+
+    const Auth = (() => {
+      const KEY = 'oficina_local_session';
+      function getUser() {
+        try { return JSON.parse(sessionStorage.getItem(KEY) || 'null'); } catch { return null; }
+      }
+      async function login(email, password) {
+        const user = Storage.getAll('users').find(u => u.email.toLowerCase() === email.trim().toLowerCase());
+        if (!user || user.active === false) throw new Error('E-mail ou senha incorretos');
+        const hash = await Security.hashPassword(password, user.salt);
+        if (hash !== user.passwordHash) throw new Error('E-mail ou senha incorretos');
+        const session = { id: user.id, name: user.name, email: user.email, phone: user.phone, role: user.role };
+        sessionStorage.setItem(KEY, JSON.stringify(session));
+        return session;
+      }
+      async function registerClient({ name, email, phone, password }) {
+        const emailClean = email.trim().toLowerCase();
+        if (Storage.getAll('users').some(u => u.email.toLowerCase() === emailClean)) throw new Error('E-mail já cadastrado');
+        const salt = Security.randomSalt();
+        const passwordHash = await Security.hashPassword(password, salt);
+        const user = Storage.insert('users', { name, email: emailClean, phone, role: 'client', active: true, salt, passwordHash });
+        Storage.insert('clients', { userId: user.id, name, email: emailClean, phone, origin: 'autocadastro' });
+        const session = { id: user.id, name: user.name, email: user.email, phone: user.phone, role: 'client' };
+        sessionStorage.setItem(KEY, JSON.stringify(session));
+        return session;
+      }
+      function logout() {
+        sessionStorage.removeItem(KEY);
+        location.reload();
+      }
+      return { getUser, login, registerClient, logout };
+    })();
+
+    const Modal = {
+      open(id) { document.getElementById(id)?.classList.add('show'); },
+      closeAll() { document.querySelectorAll('.modal-overlay.show').forEach(m => m.classList.remove('show')); }
+    };
+
+    const Toast = {
+      show(msg, type = 'success') {
+        const el = document.createElement('div');
+        el.className = `toast ${type}`;
+        el.textContent = msg;
+        document.getElementById('toast-container').appendChild(el);
+        setTimeout(() => el.remove(), 3200);
+      }
+    };
+
+    const Utils = {
+      money(v) { return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(Number(v || 0)); },
+      date(d) { return d ? new Date(d + 'T12:00:00').toLocaleDateString('pt-BR') : '-'; },
+      today() { return new Date().toISOString().slice(0, 10); }
+    };
+
+    const App = {
+      currentPage: 'dashboard',
+      settings: null,
+
+      async init() {
+        await Storage.seedIfEmpty();
+        this.settings = Storage.getSettings();
+        this.applyCompanyBranding();
+        this.bindEvents();
+
+        const user = Auth.getUser();
+        if (user) {
+          this.showApp();
+          this.navigate(user.role === 'client' ? 'myAppointments' : 'dashboard');
+        } else {
+          document.getElementById('login-page').style.display = 'flex';
+          document.getElementById('app').style.display = 'none';
+        }
+      },
+
+      bindEvents() {
+        document.getElementById('tab-login').onclick = () => this.switchTab('login');
+        document.getElementById('tab-register').onclick = () => this.switchTab('register');
+        document.getElementById('btn-logout').onclick = () => Auth.logout();
+        document.getElementById('menu-toggle').onclick = () => document.getElementById('sidebar').classList.toggle('open');
+        document.querySelectorAll('.nav-item[data-page]').forEach(btn => {
+          btn.onclick = () => this.navigate(btn.dataset.page);
+        });
+        document.querySelectorAll('#review-star-picker i').forEach(star => {
+          star.onclick = () => {
+            const val = Number(star.dataset.val);
+            document.getElementById('review-rating').value = val;
+            document.querySelectorAll('#review-star-picker i').forEach(s => s.classList.toggle('active', Number(s.dataset.val) <= val));
+          };
+        });
+        document.getElementById('current-date').textContent = new Date().toLocaleDateString('pt-BR', { dateStyle: 'full' });
+      },
+
+      switchTab(tab) {
+        document.getElementById('tab-login').classList.toggle('active', tab === 'login');
+        document.getElementById('tab-register').classList.toggle('active', tab === 'register');
+        document.getElementById('form-login').style.display = tab === 'login' ? 'block' : 'none';
+        document.getElementById('form-register').style.display = tab === 'register' ? 'block' : 'none';
+      },
+
+      quickFill(email, pass) {
+        this.switchTab('login');
+        document.getElementById('login-email').value = email;
+        document.getElementById('login-password').value = pass;
+      },
+
+      togglePassword(id, btn) {
+        const input = document.getElementById(id);
+        const isPass = input.type === 'password';
+        input.type = isPass ? 'text' : 'password';
+        btn.innerHTML = `<i class="fas fa-eye${isPass ? '-slash' : ''}"></i>`;
+      },
+
+      updateStrength(val) {
+        let score = 0;
+        if (val.length >= 6) score += 35;
+        if (/[A-Z]/.test(val)) score += 25;
+        if (/[0-9]/.test(val)) score += 20;
+        if (/[^A-Za-z0-9]/.test(val)) score += 20;
+        const fill = document.getElementById('reg-strength-fill');
+        fill.style.width = score + '%';
+        fill.style.background = score < 50 ? '#dc3545' : score < 80 ? '#ffc107' : '#28a745';
+      },
+
+      applyCompanyBranding() {
+        const s = this.settings;
+        document.title = `${s.workshopName} — Teste Local`;
+        document.getElementById('login-company-name').textContent = s.workshopName;
+        document.getElementById('login-company-slogan').textContent = s.slogan || 'Versão de Teste Local';
+        document.getElementById('sidebar-company-name').textContent = s.workshopName;
+      },
+
+      async handleLogin() {
+        try {
+          const u = await Auth.login(document.getElementById('login-email').value, document.getElementById('login-password').value);
+          this.showApp();
+          this.navigate(u.role === 'client' ? 'myAppointments' : 'dashboard');
+          Toast.show(`Bem-vindo, ${u.name}!`);
+        } catch (e) {
+          Toast.show(e.message, 'error');
+        }
+      },
+
+      async handleRegister() {
+        try {
+          const u = await Auth.registerClient({
+            name: document.getElementById('reg-name').value.trim(),
+            email: document.getElementById('reg-email').value.trim(),
+            phone: document.getElementById('reg-phone').value.trim(),
+            password: document.getElementById('reg-password').value
+          });
+          this.showApp();
+          this.navigate('myAppointments');
+          Toast.show(`Conta criada para ${u.name}!`);
+        } catch (e) {
+          Toast.show(e.message, 'error');
+        }
+      },
+
+      showApp() {
+        const user = Auth.getUser();
+        document.getElementById('login-page').style.display = 'none';
+        document.getElementById('app').style.display = 'flex';
+        document.getElementById('user-name').textContent = user.name;
+        document.getElementById('user-role').textContent = user.role === 'admin' ? 'Administrador' : user.role === 'mechanic' ? 'Mecânico' : 'Cliente';
+        document.getElementById('user-avatar').textContent = user.name.charAt(0).toUpperCase();
+
+        document.querySelectorAll('[data-roles]').forEach(el => {
+          const allowed = el.dataset.roles.split(',');
+          el.style.display = allowed.includes(user.role) ? '' : 'none';
+        });
+      },
+
+      navigate(page) {
+        const user = Auth.getUser();
+        if (!user) return;
+        const navBtn = document.querySelector(`.nav-item[data-page="${page}"]`);
+        if (navBtn && navBtn.style.display === 'none') {
+          Toast.show('Acesso não permitido para o seu perfil', 'warning');
+          return;
+        }
+        this.currentPage = page;
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.getElementById('page-' + page)?.classList.add('active');
+        document.querySelectorAll('.nav-item').forEach(n => n.classList.toggle('active', n.dataset.page === page));
+        document.getElementById('page-title').textContent = navBtn?.textContent.trim() || page;
+        document.getElementById('sidebar').classList.remove('open');
+
+        const map = {
+          dashboard: () => this.renderDashboard(),
+          appointments: () => this.renderAppointments(),
+          quick: () => this.renderQuick(),
+          services: () => this.renderServices(),
+          clients: () => this.renderClients(),
+          vehicles: () => this.renderVehicles(),
+          users: () => this.renderUsers(),
+          financial: () => this.renderFinancial(),
+          reports: () => this.generateReport(),
+          reviews: () => this.renderReviews(),
+          settings: () => this.renderSettings(),
+          myAppointments: () => this.renderMyAppointments(),
+          newAppointment: () => this.renderNewAppointment(),
+          myVehicles: () => this.renderMyVehicles()
+        };
+        map[page]?.();
+      },
+
+      statusLabel(s) {
+        return { pending: 'Pendente', confirmed: 'Confirmado', in_progress: 'Em andamento', completed: 'Concluído', cancelled: 'Cancelado', waiting: 'Aguardando', attending: 'Atendendo' }[s] || s;
+      },
+
+      renderDashboard() {
+        const today = Utils.today();
+        const appts = Storage.getAll('appointments');
+        const quicks = Storage.getAll('quickServices');
+        const payments = Storage.getAll('payments');
+        const reviews = Storage.getAll('reviews').filter(r => r.status === 'approved');
+
+        const todayAppts = appts.filter(a => a.date === today && a.status !== 'cancelled');
+        document.getElementById('stat-appts-today').textContent = todayAppts.length;
+        document.getElementById('stat-waiting').textContent = todayAppts.filter(a => ['pending', 'confirmed'].includes(a.status)).length;
+        document.getElementById('stat-progress').textContent = todayAppts.filter(a => a.status === 'in_progress').length;
+        document.getElementById('stat-completed').textContent = todayAppts.filter(a => a.status === 'completed').length;
+        document.getElementById('stat-quick').textContent = quicks.filter(q => q.date === today).length;
+
+        const dayRev = payments.filter(p => p.date === today && p.method !== 'pending').reduce((s, p) => s + Number(p.amount || 0), 0);
+        const monthRev = payments.filter(p => (p.date || '').startsWith(today.slice(0, 7)) && p.method !== 'pending').reduce((s, p) => s + Number(p.amount || 0), 0);
+        document.getElementById('stat-revenue-day').textContent = Utils.money(dayRev);
+        document.getElementById('stat-revenue-month').textContent = Utils.money(monthRev);
+
+        const avg = reviews.length ? (reviews.reduce((s, r) => s + Number(r.rating), 0) / reviews.length).toFixed(1) : '0.0';
+        document.getElementById('stat-rating').textContent = avg;
+
+        const tbody = document.getElementById('upcoming-list');
+        const rows = appts.filter(a => a.status !== 'cancelled').slice(-8).reverse();
+        tbody.innerHTML = rows.length ? rows.map(a => `
+          <tr>
+            <td>${Utils.date(a.date)} ${Security.escapeHTML(a.time)}</td>
+            <td>${Security.escapeHTML(a.clientName)}</td>
+            <td>${Security.escapeHTML(a.plate)}</td>
+            <td>${Security.escapeHTML((a.servicesNames || []).join(', '))}</td>
+            <td><span class="badge badge-${Security.escapeHTML(a.status)}">${this.statusLabel(a.status)}</span></td>
+            <td>${Utils.money(a.predictedValue)}</td>
+          </tr>
+        `).join('') : '<tr><td colspan="6">Nenhum agendamento registrado.</td></tr>';
+      },
+
+      renderAppointments() {
+        const dateFilter = document.getElementById('filter-appt-date').value;
+        const statusFilter = document.getElementById('filter-appt-status').value;
+        const list = Storage.getAll('appointments').filter(a => (!dateFilter || a.date === dateFilter) && (!statusFilter || a.status === statusFilter));
+        document.getElementById('appointments-list').innerHTML = list.length ? list.map(a => `
+          <tr>
+            <td>${Utils.date(a.date)} ${Security.escapeHTML(a.time)}</td>
+            <td>${Security.escapeHTML(a.clientName)}</td>
+            <td>${Security.escapeHTML(a.plate)}</td>
+            <td>${Security.escapeHTML((a.servicesNames || []).join(', '))}</td>
+            <td>${Utils.money(a.predictedValue)}</td>
+            <td><span class="badge badge-${Security.escapeHTML(a.status)}">${this.statusLabel(a.status)}</span></td>
+            <td>
+              <button class="btn btn-sm btn-success" onclick="App.setApptStatus('${a.id}','confirmed')">Confirmar</button>
+              <button class="btn btn-sm btn-warning" onclick="App.setApptStatus('${a.id}','in_progress')">Iniciar</button>
+              <button class="btn btn-sm btn-primary" onclick="App.setApptStatus('${a.id}','completed')">Concluir</button>
+            </td>
+          </tr>
+        `).join('') : '<tr><td colspan="7">Sem agendamentos.</td></tr>';
+      },
+
+      openAppointmentModal() {
+        document.getElementById('appt-id').value = '';
+        document.getElementById('appt-date').value = Utils.today();
+        this.renderServiceCheckboxes('appt-services', 'App.calcApptTotal()');
+        this.loadSlots();
+        Modal.open('modal-appointment');
+      },
+
+      loadSlots() {
+        const slots = ['08:00', '09:00', '10:00', '11:00', '14:00', '15:00', '16:00', '17:00'];
+        const date = document.getElementById('appt-date').value;
+        const booked = Storage.getAll('appointments').filter(a => a.date === date && a.status !== 'cancelled');
+        const el = document.getElementById('appt-slots');
+        el.innerHTML = slots.map(t => {
+          const count = booked.filter(b => b.time === t).length;
+          const full = count >= (this.settings.vehiclesPerSlot || 2);
+          return `<div class="slot ${full ? 'full' : 'available'}" onclick="${full ? '' : `App.pickSlot('${t}', this)`}">${t} (${count}/${this.settings.vehiclesPerSlot || 2})</div>`;
+        }).join('');
+      },
+
+      pickSlot(time, el) {
+        document.querySelectorAll('#appt-slots .slot').forEach(s => s.classList.remove('selected'));
+        el.classList.add('selected');
+        document.getElementById('appt-time').value = time;
+      },
+
+      renderServiceCheckboxes(containerId, onChange) {
+        const services = Storage.getAll('services');
+        document.getElementById(containerId).innerHTML = services.map(s => `
+          <label class="checkbox-item">
+            <input type="checkbox" value="${s.id}" data-price="${s.price}" data-name="${Security.escapeHTML(s.name)}" onchange="${onChange}">
+            ${Security.escapeHTML(s.name)} (${Utils.money(s.price)})
+          </label>
+        `).join('');
+      },
+
+      calcApptTotal() {
+        const sum = [...document.querySelectorAll('#appt-services input:checked')].reduce((a, b) => a + Number(b.dataset.price || 0), 0);
+        document.getElementById('appt-total').value = sum.toFixed(2);
+      },
+
+      saveAppointment() {
+        const checked = [...document.querySelectorAll('#appt-services input:checked')];
+        const time = document.getElementById('appt-time').value || '09:00';
+        Storage.insert('appointments', {
+          clientName: document.getElementById('appt-client-name').value.trim(),
+          clientPhone: document.getElementById('appt-client-phone').value.trim(),
+          date: document.getElementById('appt-date').value,
+          time,
+          plate: document.getElementById('appt-plate').value.trim().toUpperCase(),
+          brand: document.getElementById('appt-brand').value.trim(),
+          model: document.getElementById('appt-model').value.trim(),
+          servicesNames: checked.map(c => c.dataset.name),
+          predictedValue: Number(document.getElementById('appt-total').value || 0),
+          status: 'pending'
+        });
+        Modal.closeAll();
+        Toast.show('Agendamento salvo!');
+        this.renderAppointments();
+      },
+
+      setApptStatus(id, status) {
+        const appt = Storage.update('appointments', id, { status });
+        if (status === 'completed' && appt.predictedValue > 0) {
+          Storage.insert('payments', { clientName: appt.clientName, amount: appt.predictedValue, method: 'pending', date: Utils.today(), type: 'Agendamento' });
+        }
+        Toast.show('Status atualizado');
+        this.renderAppointments();
+      },
+
+      renderQuick() {
+        const list = Storage.getAll('quickServices');
+        document.getElementById('quick-list').innerHTML = list.length ? list.map(q => `
+          <tr>
+            <td>${Utils.date(q.date)}</td>
+            <td>${Security.escapeHTML(q.clientName)} / ${Security.escapeHTML(q.plate)}</td>
+            <td>${Security.escapeHTML((q.brand || '') + ' ' + (q.model || ''))}</td>
+            <td>${Security.escapeHTML((q.servicesNames || []).join(', '))}</td>
+            <td>${Utils.money(q.total)}</td>
+            <td><span class="badge badge-${Security.escapeHTML(q.status)}">${this.statusLabel(q.status)}</span></td>
+            <td>${q.status !== 'completed' ? `<button class="btn btn-sm btn-success" onclick="App.completeQuick('${q.id}')">Concluir</button>` : '-'}</td>
+          </tr>
+        `).join('') : '<tr><td colspan="7">Sem atendimentos rápidos.</td></tr>';
+      },
+
+      openQuickModal() {
+        this.renderServiceCheckboxes('quick-services', 'App.calcQuickTotal()');
+        Modal.open('modal-quick');
+      },
+
+      calcQuickTotal() {
+        const sum = [...document.querySelectorAll('#quick-services input:checked')].reduce((a, b) => a + Number(b.dataset.price || 0), 0);
+        document.getElementById('quick-total').value = sum.toFixed(2);
+      },
+
+      saveQuick() {
+        const checked = [...document.querySelectorAll('#quick-services input:checked')];
+        Storage.insert('quickServices', {
+          date: Utils.today(),
+          clientName: document.getElementById('quick-client-name').value.trim(),
+          plate: document.getElementById('quick-plate').value.trim().toUpperCase(),
+          brand: document.getElementById('quick-brand').value.trim(),
+          model: document.getElementById('quick-model').value.trim(),
+          servicesNames: checked.map(c => c.dataset.name),
+          total: Number(document.getElementById('quick-total').value || 0),
+          status: 'waiting'
+        });
+        Modal.closeAll();
+        Toast.show('Atendimento rápido registrado!');
+        this.renderQuick();
+      },
+
+      completeQuick(id) {
+        const q = Storage.update('quickServices', id, { status: 'completed' });
+        if (q.total > 0) Storage.insert('payments', { clientName: q.clientName, amount: q.total, method: 'pending', date: Utils.today(), type: 'Rápido' });
+        Toast.show('Atendimento concluído!');
+        this.renderQuick();
+      },
+
+      renderServices() {
+        document.getElementById('services-list').innerHTML = Storage.getAll('services').map(s => `
+          <tr>
+            <td>${Security.escapeHTML(s.name)}</td>
+            <td>${Utils.money(s.price)}</td>
+            <td>${s.duration} min</td>
+            <td>${s.isQuick ? 'Sim' : 'Não'}</td>
+            <td><button class="btn btn-sm btn-danger" onclick="Storage.remove('services','${s.id}');App.renderServices();">Excluir</button></td>
+          </tr>
+        `).join('');
+      },
+
+      openServiceModal() { document.getElementById('service-id').value = ''; Modal.open('modal-service'); },
+      saveService() {
+        Storage.insert('services', {
+          name: document.getElementById('service-name').value.trim(),
+          price: Number(document.getElementById('service-price').value || 0),
+          duration: Number(document.getElementById('service-duration').value || 30),
+          isQuick: document.getElementById('service-quick').checked
+        });
+        Modal.closeAll();
+        Toast.show('Serviço cadastrado!');
+        this.renderServices();
+      },
+
+      renderClients() {
+        const vehicles = Storage.getAll('vehicles');
+        document.getElementById('clients-list').innerHTML = Storage.getAll('clients').map(c => `
+          <tr>
+            <td>${Security.escapeHTML(c.name)}</td>
+            <td>${Security.escapeHTML(c.phone || '-')}</td>
+            <td>${Security.escapeHTML(c.email || '-')}</td>
+            <td>${Security.escapeHTML(c.origin || 'admin')}</td>
+            <td>${vehicles.filter(v => v.clientId === c.id).length}</td>
+            <td><button class="btn btn-sm btn-danger" onclick="Storage.remove('clients','${c.id}');App.renderClients();">Excluir</button></td>
+          </tr>
+        `).join('');
+      },
+
+      openClientModal() { Modal.open('modal-client'); },
+      saveClient() {
+        Storage.insert('clients', {
+          name: document.getElementById('client-name').value.trim(),
+          phone: document.getElementById('client-phone').value.trim(),
+          email: document.getElementById('client-email').value.trim(),
+          origin: 'admin'
+        });
+        Modal.closeAll();
+        Toast.show('Cliente salvo!');
+        this.renderClients();
+      },
+
+      renderVehicles() {
+        const clients = Storage.getAll('clients');
+        document.getElementById('vehicles-list').innerHTML = Storage.getAll('vehicles').map(v => {
+          const owner = clients.find(c => c.id === v.clientId);
+          return `<tr><td>${Security.escapeHTML(v.plate)}</td><td>${Security.escapeHTML(v.brand)} ${Security.escapeHTML(v.model)}</td><td>${Security.escapeHTML(v.year || '-')}</td><td>${Security.escapeHTML(v.color || '-')}</td><td>${Security.escapeHTML(v.km || '-')}</td><td>${Security.escapeHTML(owner?.name || '-')}</td><td><button class="btn btn-sm btn-danger" onclick="Storage.remove('vehicles','${v.id}');App.renderVehicles();">Excluir</button></td></tr>`;
+        }).join('');
+      },
+
+      openVehicleModal() {
+        document.getElementById('vehicle-client').innerHTML = Storage.getAll('clients').map(c => `<option value="${c.id}">${Security.escapeHTML(c.name)}</option>`).join('');
+        Modal.open('modal-vehicle');
+      },
+
+      saveVehicle() {
+        Storage.insert('vehicles', {
+          clientId: document.getElementById('vehicle-client').value,
+          plate: document.getElementById('vehicle-plate').value.trim().toUpperCase(),
+          brand: document.getElementById('vehicle-brand').value.trim(),
+          model: document.getElementById('vehicle-model').value.trim(),
+          year: document.getElementById('vehicle-year').value,
+          color: document.getElementById('vehicle-color').value.trim(),
+          km: document.getElementById('vehicle-km').value
+        });
+        Modal.closeAll();
+        Toast.show('Veículo salvo!');
+        this.renderVehicles();
+      },
+
+      renderUsers() {
+        const q = (document.getElementById('filter-user-search').value || '').toLowerCase();
+        const role = document.getElementById('filter-user-role').value;
+        const users = Storage.getAll('users').filter(u => (!role || u.role === role) && (!q || u.name.toLowerCase().includes(q) || u.email.toLowerCase().includes(q)));
+        document.getElementById('users-list').innerHTML = users.map(u => `
+          <tr>
+            <td>${Security.escapeHTML(u.name)}</td>
+            <td>${Security.escapeHTML(u.email)}</td>
+            <td>${Security.escapeHTML(u.phone || '-')}</td>
+            <td><span class="badge badge-confirmed">${Security.escapeHTML(u.role)}</span></td>
+            <td><span class="badge ${u.active === false ? 'badge-hidden' : 'badge-approved'}">${u.active === false ? 'Inativo' : 'Ativo'}</span></td>
+            <td><button class="btn btn-sm btn-info" onclick="App.openUserModal('${u.id}')">Editar</button></td>
+          </tr>
+        `).join('');
+      },
+
+      openUserModal(id = null) {
+        const u = id ? Storage.getAll('users').find(x => x.id === id) : null;
+        document.getElementById('user-edit-id').value = u?.id || '';
+        document.getElementById('user-edit-name').value = u?.name || '';
+        document.getElementById('user-edit-email').value = u?.email || '';
+        document.getElementById('user-edit-phone').value = u?.phone || '';
+        document.getElementById('user-edit-role').value = u?.role || 'client';
+        document.getElementById('user-edit-active').value = String(u?.active !== false);
+        document.getElementById('user-edit-password').value = '';
+        Modal.open('modal-user');
+      },
+
+      async saveUser() {
+        const id = document.getElementById('user-edit-id').value;
+        const payload = {
+          name: document.getElementById('user-edit-name').value.trim(),
+          email: document.getElementById('user-edit-email').value.trim().toLowerCase(),
+          phone: document.getElementById('user-edit-phone').value.trim(),
+          role: document.getElementById('user-edit-role').value,
+          active: document.getElementById('user-edit-active').value === 'true'
+        };
+        const pass = document.getElementById('user-edit-password').value;
+        if (id) {
+          if (pass) {
+            const salt = Security.randomSalt();
+            payload.salt = salt;
+            payload.passwordHash = await Security.hashPassword(pass, salt);
+          }
+          Storage.update('users', id, payload);
+        } else {
+          const salt = Security.randomSalt();
+          payload.salt = salt;
+          payload.passwordHash = await Security.hashPassword(pass || 'Cliente@123', salt);
+          Storage.insert('users', payload);
+        }
+        Modal.closeAll();
+        Toast.show('Usuário salvo!');
+        this.renderUsers();
+      },
+
+      renderFinancial() {
+        const payments = Storage.getAll('payments');
+        const pending = payments.filter(p => p.method === 'pending').reduce((s, p) => s + Number(p.amount || 0), 0);
+        const paid = payments.filter(p => p.method !== 'pending').reduce((s, p) => s + Number(p.amount || 0), 0);
+        document.getElementById('fin-pending').textContent = Utils.money(pending);
+        document.getElementById('fin-paid').textContent = Utils.money(paid);
+        document.getElementById('payments-list').innerHTML = payments.length ? payments.map(p => `
+          <tr>
+            <td>${Utils.date(p.date)}</td>
+            <td>${Security.escapeHTML(p.clientName)}</td>
+            <td>${Security.escapeHTML(p.type)}</td>
+            <td>${Utils.money(p.amount)}</td>
+            <td>${Security.escapeHTML(p.method)}</td>
+            <td>${p.method === 'pending' ? `<button class="btn btn-sm btn-success" onclick="Storage.update('payments','${p.id}',{method:'pix'});App.renderFinancial();">Receber Pix</button>` : 'Pago'}</td>
+          </tr>
+        `).join('') : '<tr><td colspan="6">Sem pagamentos.</td></tr>';
+      },
+
+      generateReport() {
+        const start = document.getElementById('report-start').value;
+        const end = document.getElementById('report-end').value;
+        const appts = Storage.getAll('appointments').filter(a => (!start || a.date >= start) && (!end || a.date <= end));
+        document.getElementById('report-total').textContent = Utils.money(appts.reduce((s, a) => s + Number(a.predictedValue || 0), 0));
+        document.getElementById('report-result').innerHTML = appts.length ? appts.map(a => `
+          <tr><td>${Utils.date(a.date)}</td><td>Agendamento</td><td>${Security.escapeHTML(a.clientName)}</td><td>${Security.escapeHTML(a.plate)}</td><td>${Security.escapeHTML((a.servicesNames || []).join(', '))}</td><td>${Utils.money(a.predictedValue)}</td><td>${this.statusLabel(a.status)}</td></tr>
+        `).join('') : '<tr><td colspan="7">Sem dados no período.</td></tr>';
+      },
+
+      renderReviews() {
+        const user = Auth.getUser();
+        const all = Storage.getAll('reviews');
+        const approved = all.filter(r => r.status === 'approved');
+        const avg = approved.length ? (approved.reduce((s, r) => s + Number(r.rating), 0) / approved.length).toFixed(1) : '0.0';
+        document.getElementById('review-avg').textContent = avg;
+        document.getElementById('review-total-count').textContent = `${approved.length} avaliação(ões) aprovada(s)`;
+        document.getElementById('review-breakdown').innerHTML = [5, 4, 3, 2, 1].map(star => {
+          const count = approved.filter(r => Number(r.rating) === star).length;
+          const pct = approved.length ? Math.round((count / approved.length) * 100) : 0;
+          return `<div class="rating-row"><span>${star} ★</span><div class="rating-track"><div class="rating-fill" style="width:${pct}%"></div></div><span>${count}</span></div>`;
+        }).join('');
+
+        const visible = user.role === 'admin' ? all : all.filter(r => r.status === 'approved' || r.clientName === user.name);
+        document.getElementById('reviews-list').innerHTML = visible.map(r => `
+          <div class="review-item">
+            <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+              <strong>${Security.escapeHTML(r.clientName)}</strong>
+              <span class="badge ${r.status === 'approved' ? 'badge-approved' : 'badge-pending'}">${r.status === 'approved' ? 'Aprovada' : 'Pendente'}</span>
+            </div>
+            <div style="color:#f59e0b;margin:4px 0;">${'★'.repeat(Number(r.rating || 0))}${'☆'.repeat(5 - Number(r.rating || 0))} • <small style="color:var(--text-muted)">${Security.escapeHTML(r.service || 'Geral')}</small></div>
+            <p>${Security.escapeHTML(r.comment)}</p>
+            ${r.reply ? `<div class="review-reply"><strong>Resposta da oficina:</strong> ${Security.escapeHTML(r.reply)}</div>` : ''}
+            ${user.role === 'admin' ? `<div style="margin-top:10px;display:flex;gap:8px;"><button class="btn btn-sm btn-success" onclick="Storage.update('reviews','${r.id}',{status:'approved'});App.renderReviews();">Aprovar</button><button class="btn btn-sm btn-info" onclick="const rep=prompt('Resposta da oficina:',${JSON.stringify(r.reply || '')});if(rep!==null){Storage.update('reviews','${r.id}',{reply:rep});App.renderReviews();}">Responder</button></div>` : ''}
+          </div>
+        `).join('');
+      },
+
+      submitReview() {
+        const user = Auth.getUser();
+        Storage.insert('reviews', {
+          clientName: user.name,
+          rating: Number(document.getElementById('review-rating').value || 5),
+          service: document.getElementById('review-service').value.trim(),
+          comment: document.getElementById('review-comment').value.trim(),
+          status: 'pending',
+          reply: ''
+        });
+        document.getElementById('review-comment').value = '';
+        Toast.show('Avaliação enviada para moderação!');
+        this.renderReviews();
+      },
+
+      renderSettings() {
+        const s = this.settings;
+        document.getElementById('cfg-name').value = s.workshopName || '';
+        document.getElementById('cfg-legal-name').value = s.legalName || '';
+        document.getElementById('cfg-cnpj').value = s.cnpj || '';
+        document.getElementById('cfg-phone').value = s.phone || '';
+        document.getElementById('cfg-email').value = s.email || '';
+        document.getElementById('cfg-slogan').value = s.slogan || '';
+        document.getElementById('cfg-address').value = s.address || '';
+        document.getElementById('cfg-capacity').value = s.dailyCapacity || 20;
+        document.getElementById('cfg-per-slot').value = s.vehiclesPerSlot || 2;
+        document.getElementById('cfg-open').value = s.openTime || '08:00';
+        document.getElementById('cfg-close').value = s.closeTime || '18:00';
+      },
+
+      saveSettings() {
+        const next = {
+          workshopName: document.getElementById('cfg-name').value.trim() || 'Oficina Mecânica Pro',
+          legalName: document.getElementById('cfg-legal-name').value.trim(),
+          cnpj: document.getElementById('cfg-cnpj').value.trim(),
+          phone: document.getElementById('cfg-phone').value.trim(),
+          email: document.getElementById('cfg-email').value.trim(),
+          slogan: document.getElementById('cfg-slogan').value.trim(),
+          address: document.getElementById('cfg-address').value.trim(),
+          dailyCapacity: Number(document.getElementById('cfg-capacity').value || 20),
+          vehiclesPerSlot: Number(document.getElementById('cfg-per-slot').value || 2),
+          openTime: document.getElementById('cfg-open').value || '08:00',
+          closeTime: document.getElementById('cfg-close').value || '18:00'
+        };
+        Storage.saveSettings(next);
+        this.settings = next;
+        this.applyCompanyBranding();
+        Toast.show('Dados da empresa salvos!');
+      },
+
+      exportBackup() {
+        const blob = new Blob([JSON.stringify(Storage.exportAll(), null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `oficina-teste-local-${Utils.today()}.json`;
+        a.click();
+      },
+
+      importBackup(input) {
+        const file = input.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = e => {
+          try {
+            Storage.importAll(JSON.parse(e.target.result));
+            this.settings = Storage.getSettings();
+            this.applyCompanyBranding();
+            Toast.show('Backup importado!');
+            this.navigate('dashboard');
+          } catch { Toast.show('Arquivo inválido', 'error'); }
+        };
+        reader.readAsText(file);
+      },
+
+      resetLocalDemo() {
+        if (!confirm('Apagar alterações locais e recriar dados iniciais de teste?')) return;
+        Storage.resetAll();
+        location.reload();
+      },
+
+      renderMyAppointments() {
+        const user = Auth.getUser();
+        const mine = Storage.getAll('appointments').filter(a => a.clientName === user.name || a.clientPhone === user.phone);
+        document.getElementById('my-appts-list').innerHTML = mine.length ? mine.map(a => `
+          <tr>
+            <td>${Utils.date(a.date)} ${Security.escapeHTML(a.time)}</td>
+            <td>${Security.escapeHTML(a.plate)}</td>
+            <td>${Security.escapeHTML((a.servicesNames || []).join(', '))}</td>
+            <td>${Utils.money(a.predictedValue)}</td>
+            <td><span class="badge badge-${Security.escapeHTML(a.status)}">${this.statusLabel(a.status)}</span></td>
+            <td>${['pending', 'confirmed'].includes(a.status) ? `<button class="btn btn-sm btn-danger" onclick="Storage.update('appointments','${a.id}',{status:'cancelled'});App.renderMyAppointments();">Cancelar</button>` : '-'}</td>
+          </tr>
+        `).join('') : '<tr><td colspan="6">Nenhum agendamento seu.</td></tr>';
+      },
+
+      renderNewAppointment() {
+        document.getElementById('client-appt-date').value = Utils.today();
+        this.renderServiceCheckboxes('client-appt-services', '');
+      },
+
+      submitClientAppointment() {
+        const user = Auth.getUser();
+        const checked = [...document.querySelectorAll('#client-appt-services input:checked')];
+        Storage.insert('appointments', {
+          clientName: user.name,
+          clientPhone: user.phone || '',
+          date: document.getElementById('client-appt-date').value,
+          time: document.getElementById('client-appt-time').value,
+          plate: document.getElementById('client-appt-plate').value.trim().toUpperCase(),
+          brand: document.getElementById('client-appt-brand').value.trim(),
+          model: document.getElementById('client-appt-model').value.trim(),
+          servicesNames: checked.map(c => c.dataset.name),
+          predictedValue: checked.reduce((s, c) => s + Number(c.dataset.price || 0), 0),
+          status: 'pending'
+        });
+        Toast.show('Solicitação enviada!');
+        this.navigate('myAppointments');
+      },
+
+      renderMyVehicles() {
+        const user = Auth.getUser();
+        const client = Storage.getAll('clients').find(c => c.userId === user.id || c.email === user.email);
+        const mine = client ? Storage.getAll('vehicles').filter(v => v.clientId === client.id) : [];
+        document.getElementById('my-vehicles-list').innerHTML = mine.length ? mine.map(v => `
+          <tr><td>${Security.escapeHTML(v.plate)}</td><td>${Security.escapeHTML(v.brand)} ${Security.escapeHTML(v.model)}</td><td>${Security.escapeHTML(v.year || '-')}</td><td>${Security.escapeHTML(v.color || '-')}</td><td>${Security.escapeHTML(v.km || '-')}</td></tr>
+        `).join('') : '<tr><td colspan="5">Nenhum veículo associado à sua conta.</td></tr>';
+      }
+    };
+
+    document.addEventListener('DOMContentLoaded', () => App.init());
+  </script>
+</body>
+</html>
